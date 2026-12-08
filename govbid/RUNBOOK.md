@@ -24,6 +24,15 @@ MARKUP_PERCENT: (not set yet)
    - If a Gmail connector is available and the user has approved sending: create the messages as Gmail DRAFTS first,
      then send only the batch the user approved. Never send to a `web form` row.
    - Otherwise: keep status `draft` in the sheet.
+   Writing rules (every email and bid draft):
+   - Write like an experienced buyer: short, specific, plain words. Under 150 words for an RFQ.
+   - No filler or stock phrases ("I hope this email finds you well", "I wanted to reach out", "delve",
+     "seamless", "leverage", "don't hesitate"), no exclamation marks, no emoji, no long dashes, no bold, no headings.
+   - Address the person by first name when the website gives one, otherwise "Hi <Company> team".
+   - Exact numbers and units as in the solicitation (e.g. "1,300,000 each", not "about 1.3M").
+   - Honest: say "pricing a federal order", never claim an award, a contract, or a track record that doesn't exist.
+   - Each email unique to that supplier and item; never one email with everyone copied.
+   - Replies to supplier questions: answer in two or three sentences, same tone.
 7. Check Gmail (if connected) for supplier replies; record unit price, freight, net-60, origin, lead time, validity in the
    Supplier RFQs tab and update Quotes back on the Bids tab.
 8. When an opportunity has complete quotes and MARKUP_PERCENT is set, write `quotes.json` and run

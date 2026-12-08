@@ -1,26 +1,23 @@
-Subject: RFQ: {item_short} – {quantity} – delivery to {city_state} – quote by {quote_by}
+Subject: Quote request: {item_short}, {quantity_short}, delivered {city_state}
 
-Hello {supplier_name} team,
+Hi {first_name_or_team},
 
-{company_name} is preparing a quote for a U.S. federal government order and would like your pricing.
+I'm pricing a federal order and would like a quote from you on the following:
 
-Item(s):
-{item_table}
+{item_lines}
 
-Specifications: {spec_summary}
-(Full specifications attached / available on request.)
+Delivery: {delivery_address}, within {delivery_window} of order.{dock_line}
 
-Please quote:
-1. Unit price for each line at the quantities above (and any price breaks)
-2. Freight to: {delivery_address} (dock/liftgate requirements: {dock_notes})
-3. Lead time to deliver (the order requires delivery within {delivery_window})
-4. Country of origin / where the product is made
-5. Whether you can offer net-60 payment terms on a federal purchase order
-6. How long your quote is valid (we need at least {validity_days} days)
+Could you send me:
+- your unit price at that quantity
+- freight to that address (or a delivered price)
+- lead time
+- country of origin
+- whether net-60 terms are possible
 
-We need your quote by {quote_by} to meet the government's deadline.
+I need pricing by {quote_by}, and it should be good for at least {validity_days} days. Specs are attached; happy to answer anything else.
 
-Thank you,
-{contact_name}
-{company_name} | UEI {uei} | CAGE {cage}
-{phone} | {email}
+Thanks,
+{sender_name}
+{company_name}
+{phone}
