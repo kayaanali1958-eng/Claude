@@ -1,0 +1,12 @@
+{"name":"Northside Cuts","trade":"Barbershop","city":"Your City","tagline_short":"Barbershop",
+ "headline":"Sharp cuts, no long waits.","subhead":"Walk-ins welcome. Classic cuts, fades and beard work from barbers who take their time.",
+ "phone":"(555) 010-0199","address":"123 Main St, Your City","brand":"#1f6feb",
+ "facts":{"Walk-ins":"welcome","Open":"6 days a week"},
+ "services_lead":"Prices are a guide. Ask about anything not listed.",
+ "services":[{"name":"Haircut","desc":"Scissor or clipper cut, styled to finish.","price":"from $25"},
+             {"name":"Skin fade","desc":"Clean fade, line-up included.","price":"from $30"},
+             {"name":"Beard trim","desc":"Shape, line-up and hot towel.","price":"from $15"},
+             {"name":"Kids cut","desc":"Under 12.","price":"from $20"}],
+ "about":"A neighbourhood shop. Sample text: replace with the owner's own words about the shop.",
+ "areas":["Downtown","Northside","Eastgate"],
+ "hours":{"Mon-Fri":"9am - 7pm","Sat":"9am - 5pm","Sun":"Closed"}}
