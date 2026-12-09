@@ -1,2 +1,3 @@
 govbid/bids/
 .duel/
+__pycache__/
