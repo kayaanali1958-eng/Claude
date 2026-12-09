@@ -4,7 +4,10 @@ Tracker: Google Sheet "GovBid Tracker" (id `1iAGiadEo4wowMCNK0ZoBxrcBrE0Zocuwb_4
 Business: ordinary small business, no certifications (total/partial small-business set-asides only).
 Sending address: the user's Gmail, only through a connected Gmail connector. Markup: ask the user if not set below.
 
-MARKUP_PERCENT: (not set yet)
+MARKUP_PERCENT: 18 (default I set; the user can change it)
+SENDER: name / company / phone not given yet. Until they are, create Gmail drafts only; never send unsigned RFQs.
+AUTO_SEND: not yet approved. When the user says RFQs may go out without asking, change this line to `approved <date>`
+and send step 6 drafts directly (still never to `web form` rows, never more than one email per supplier per bid).
 
 ## Each morning
 
@@ -16,14 +19,18 @@ MARKUP_PERCENT: (not set yet)
 4. For each `researching` row, read `bids/<day>/<notice>/opportunity.json` (description + attachment text) and record:
    items, quantities, units, specs, delivery address, delivery window, due date/time, where to submit, and whether the
    Nonmanufacturer Rule or Buy American limits a reseller. If the documents say brand-name only or AbilityOne, mark it skipped.
-5. Find at least 20 manufacturers or distributors per item. For each, get a real quote/sales email from the company's own
+5. Start from the Standing Suppliers tab (category match), then add item-specific ones. Prefer small US manufacturers:
+   a small-business set-aside generally needs the product made by a small business (Nonmanufacturer Rule) and often
+   US-made (Buy American / Berry). Large brands are fine only for a waiver item or for price checks. Find at least 20 manufacturers or distributors per item. For each, get a real quote/sales email from the company's own
    website. Never guess or invent an address; if only a web form exists, write `web form: <url>` instead.
    Add one row per supplier to the Supplier RFQs tab.
 6. Draft one personalised email per supplier from `templates/rfq_email.md` (item, quantity, delivery address, quote-by date
    = 1 business day before the bid is due). Business details not known yet: leave the placeholders.
    - If a Gmail connector is available and the user has approved sending: create the messages as Gmail DRAFTS first,
      then send only the batch the user approved. Never send to a `web form` row.
-   - Otherwise: keep status `draft` in the sheet.
+   - If Gmail is connected but AUTO_SEND is not approved or SENDER is missing: create Gmail drafts (so the user can send
+     them in one click) and set status `gmail draft`.
+   - No Gmail: keep status `draft` in the sheet.
    Writing rules (every email and bid draft):
    - Write like an experienced buyer: short, specific, plain words. Under 150 words for an RFQ.
    - No filler or stock phrases ("I hope this email finds you well", "I wanted to reach out", "delve",
