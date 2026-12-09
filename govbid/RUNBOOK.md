@@ -2,6 +2,7 @@
 
 Tracker: Google Sheet "GovBid Tracker" (id `1iAGiadEo4wowMCNK0ZoBxrcBrE0Zocuwb_4EInpYUyw`), tabs Bids, Supplier RFQs, Backtest.
 Business: ordinary small business, no certifications (total/partial small-business set-asides only).
+SAM_STATUS: not active yet. No quote can be submitted until SAM.gov shows "Active"; until then RFQs are price research only.
 Sending address: the user's Gmail, only through a connected Gmail connector. Markup: ask the user if not set below.
 
 MARKUP_PERCENT: 18 (default I set; the user can change it)

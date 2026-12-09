@@ -20,7 +20,10 @@ SAM_RES = "https://sam.gov/api/prod/opps/v3/opportunities/{}/resources?excludeDe
 SAM_FILE = "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/{}/download"
 USAS = "https://api.usaspending.gov/api/v2/search/spending_by_award/"
 
-PSC_GROUPS = ("75", "79", "85", "89")
+# 75 office, 79 cleaning, 85 toiletries, 89 food (backtest: ~3 non-food bids/month on their own), plus
+# product groups a reseller can source without manufacturer approval: 71 furniture, 72 furnishings,
+# 73 food-service equipment, 80 paints/adhesives/brushes, 81 containers/packaging.
+PSC_GROUPS = ("75", "79", "85", "89", "71", "72", "73", "80", "81")
 SOL_TYPES = {"Combined Synopsis/Solicitation", "Solicitation"}
 # Total and partial small-business set-asides. Certification-only set-asides (8(a), HUBZone,
 # SDVOSB, WOSB...) are listed separately in CERT_SETASIDES and only kept if you hold that status.
@@ -29,6 +32,8 @@ CERT_SETASIDES = {"8A", "8AN", "HZC", "HZS", "SDVOSBC", "SDVOSBS", "WOSB", "WOSB
 MIN_VALUE, MAX_VALUE = 15000, 350000
 
 ABILITYONE = re.compile(r"abilityone|ability one|javits|\bjwod\b|sourceamerica|national industries for the blind|\bNIB\b|\bNISH\b|procurement list", re.I)
+LOCAL_OR_SERVICE = re.compile(r"refrigerated|lift[- ]gate|prime vendor|\bEDI\b|install(ation)?\b|removal|on[- ]site|repair", re.I)
+APPROVED_SOURCE = re.compile(r"approved source|qualified products list|\bQPL\b", re.I)
 BRAND_ONLY = re.compile(r"brand[- ]name[- ]only|brand name,? no substitut|no substitut|no equals?\b|only (the )?brand|sole[- ]brand|brand[- ]name justification", re.I)
 
 csv.field_size_limit(10**9)
@@ -76,7 +81,18 @@ def select(rows, since, seen, cert_ok):
         if r["NoticeId"] in seen:
             continue
         text = r["Title"] + " " + r["Description"]
-        reason = "AbilityOne" if ABILITYONE.search(text) else "brand-name only" if BRAND_ONLY.search(text) else None
+        reason = ("AbilityOne" if ABILITYONE.search(text) else "brand-name only" if BRAND_ONLY.search(text)
+                  else "approved-source/QPL part" if APPROVED_SOURCE.search(text)
+                  else "needs local fleet or on-site work" if LOCAL_OR_SERVICE.search(text) else None)
+        try:
+            days_left = (dt.datetime.fromisoformat(r["ResponseDeadLine"][:19]) - dt.datetime.fromisoformat(r["PostedDate"][:19])).days
+        except ValueError:
+            days_left = None
+        if reason is None and days_left is not None:
+            if days_left < 3:
+                reason = "under 3 days to bid"
+            elif r["ClassificationCode"].startswith("89") and days_left < 5:
+                reason = "food, under 5 days to bid"
         (flagged if reason else keep).append((r, reason))
     return keep, flagged
 
@@ -157,6 +173,7 @@ def main():
     ap.add_argument("--csv", help="use an already-downloaded extract")
     ap.add_argument("--certs", default="", help="comma list of certification set-asides you hold, e.g. WOSB,HZC")
     ap.add_argument("--no-attachments", action="store_true")
+    ap.add_argument("--ids", default="", help="comma list of notice IDs to (re)process regardless of date or seen list")
     a = ap.parse_args()
 
     csv_path = a.csv or os.path.join(a.out, "_cache", "sam_full.csv")
@@ -169,7 +186,11 @@ def main():
     since = (now_et - dt.timedelta(hours=a.hours)).strftime("%Y-%m-%d %H:%M:%S")
     seen_path = os.path.join(a.out, "seen.json")
     seen = load_seen(seen_path)
-    keep, flagged = select(rows, since, seen, set(filter(None, a.certs.upper().split(","))))
+    if a.ids:
+        want = set(a.ids.split(","))
+        keep, flagged = [(r, None) for r in rows if r["NoticeId"] in want], []
+    else:
+        keep, flagged = select(rows, since, seen, set(filter(None, a.certs.upper().split(","))))
 
     day = now_et.strftime("%Y-%m-%d")
     day_dir = os.path.join(a.out, day)
