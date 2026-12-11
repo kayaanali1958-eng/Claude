@@ -32,7 +32,7 @@ CERT_SETASIDES = {"8A", "8AN", "HZC", "HZS", "SDVOSBC", "SDVOSBS", "WOSB", "WOSB
 MIN_VALUE, MAX_VALUE = 15000, 350000
 
 ABILITYONE = re.compile(r"abilityone|ability one|javits|\bjwod\b|sourceamerica|national industries for the blind|\bNIB\b|\bNISH\b|procurement list", re.I)
-LOCAL_OR_SERVICE = re.compile(r"refrigerated|lift[- ]gate|prime vendor|\bEDI\b|install(ation)?\b|removal|on[- ]site|repair|cater(ed|ing)|non-personal services", re.I)
+LOCAL_OR_SERVICE = re.compile(r"refrigerated|lift[- ]gate|prime vendor|\bEDI\b|install(ation)?\b|removal|on[- ]site|repair|cater(ed|ing)|prepared (breakfast|lunch|dinner|meals)|non-personal services", re.I)
 APPROVED_SOURCE = re.compile(r"approved source|qualified products list|\bQPL\b", re.I)
 BRAND_ONLY = re.compile(r"brand[- ]name[- ]only|brand name,? no substitut|no substitut|no equals?\b|only (the )?brand|sole[- ]brand|brand[- ]name justification", re.I)
 
